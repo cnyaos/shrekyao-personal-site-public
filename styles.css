@@ -1,0 +1,173 @@
+:root {
+  color-scheme: dark;
+  --paper: #f4ead6;
+  --ink: #111a16;
+  --caption: #ccbea3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Apple Garamond", Garamond, "ITC Garamond", "Times New Roman",
+    serif;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: end start;
+  padding: clamp(28px, 5.2vw, 112px);
+  padding-bottom: clamp(24px, 6.5svh, 100px);
+  background: var(--ink);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 46% 50% at 16% 78%, rgba(8, 16, 12, 0.26), transparent 78%),
+    linear-gradient(90deg, rgba(8, 16, 12, 0.28), transparent 43%),
+    linear-gradient(0deg, rgba(8, 16, 12, 0.3), transparent 34%);
+}
+
+.hero__content {
+  position: relative;
+  max-width: 100%;
+  text-align: left;
+  text-shadow: 0 2px 24px rgba(5, 12, 8, 0.28);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, min(6.4vw, 12svh), 8rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+h1 span {
+  display: block;
+}
+
+.hero__kicker {
+  margin: clamp(20px, 2.3vw, 36px) 0 0;
+  color: var(--caption);
+  font-family: Optima, Candara, "Gill Sans", system-ui, sans-serif;
+  font-size: clamp(0.6875rem, 0.85vw, 0.875rem);
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  line-height: 1.85;
+  text-transform: uppercase;
+}
+
+.hero__profile {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: clamp(8px, 1.6svh, 20px);
+  color: var(--paper);
+  font-family: Optima, Candara, "Gill Sans", system-ui, sans-serif;
+  font-size: clamp(0.875rem, 1vw, 1.0625rem);
+  letter-spacing: 0.035em;
+  text-decoration: none;
+}
+
+.hero__arrow {
+  color: var(--caption);
+}
+
+.hero__profile:hover,
+.hero__profile:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.hero__profile:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Portrait screens keep the central figure's head clear of the title. */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    padding: 32px clamp(28px, 7.5vw, 64px);
+    padding-bottom: max(3.75svh, env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero__image {
+    height: 78%;
+    object-position: 45% 35%;
+  }
+
+  .hero__shade {
+    background: linear-gradient(
+      0deg,
+      var(--ink) 0%,
+      var(--ink) 21%,
+      rgba(17, 26, 22, 0.94) 29%,
+      rgba(17, 26, 22, 0.35) 46%,
+      transparent 62%
+    );
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, min(13.8vw, 10.5svh), 6.75rem);
+  }
+
+  .hero__kicker {
+    margin-top: clamp(14px, 2.4svh, 22px);
+    font-size: clamp(0.625rem, 2.2vw, 0.8125rem);
+  }
+}
+
+/* Keep the complete title within short landscape phone windows. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    padding: 12px 5.2vw;
+  }
+
+  .hero__shade {
+    background: radial-gradient(ellipse 55% 80% at 12% 70%, rgba(8, 16, 12, 0.68), transparent 78%);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, min(6.4vw, 12svh), 4.5rem);
+  }
+
+  .hero__kicker {
+    margin-top: 12px;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__profile {
+    margin-top: 2px;
+  }
+}
